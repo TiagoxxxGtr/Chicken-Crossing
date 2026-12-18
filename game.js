@@ -286,7 +286,7 @@ function sndIcon(r){
 }
 function ui(){
  const R=rects(),ss=Math.min(W,H)*.14,pul=1+Math.sin(time*5)*.05;
- sndIcon(R.snd);coinIcon(30,36,20);txt(String(save.coins+(state==='menu'||ended?0:runCoins)),48,36,24,'#fff','left');
+ coinIcon(30,36,20);txt(String(save.coins+(state==='menu'||ended?0:runCoins)),48,36,24,'#fff','left');
  if(state==='play'){
   g.save();g.translate(W/2,H*.09);const sc=1+pop*.35;g.scale(sc,sc);txt(String(score),0,0,ss,'#fff');g.restore();
   txt(L.best+' '+save.best,W/2,H*.09+ss*.78,Math.max(14,ss*.2),'#ffe9a8');
@@ -376,7 +376,6 @@ function pickSkin(d){view=(view+d+SK.length)%SK.length;if(owned(view)){save.skin
 function buySkin(){const c=SK[view][1];if(!owned(view)&&save.coins>=c){save.coins-=c;save.own|=1<<view;save.skin=view;persist();sfxCoin()}else tone(110,.12,'square',.06)}
 cv.addEventListener('pointerdown',e=>{
  actx();unlocked=true;const R=rects(),x=e.clientX,y=e.clientY;
- if(hit(R.snd,x,y)){soundOn=!soundOn;pd=null;musicSync();return}
  if(state==='ad'){pd=null;return}
  if(state==='dead'&&offer){
   if(dead.t>.5){const O=offerRects();if(hit(O.b1,x,y))startAd();else if(hit(O.b2,x,y))restartNow()}
