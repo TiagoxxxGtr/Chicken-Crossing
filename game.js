@@ -414,13 +414,16 @@ yt(()=>{audioOn=YT.system.isAudioEnabled();YT.system.onAudioEnabledChange(v=>{au
 document.addEventListener('visibilitychange',musicSync); // minimized / app in background = pause
 addEventListener('pagehide',musicSync);
 let last=0,first=true;
+function firstFrame(){if(first){first=false;yt(()=>YT.game.firstFrameReady())}} // must always run BEFORE gameReady
 function frame(ts){
  requestAnimationFrame(frame);musicSync();
  if(paused||document.hidden){last=ts;return}
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);render();
- if(first){first=false;yt(()=>YT.game.firstFrameReady())}
+ firstFrame();
 }
 resize();reset();
-load(()=>{yt(()=>YT.game.gameReady())});
+try{render()}catch(e){} // draw the first frame right away
+firstFrame(); // 1) firstFrameReady
+load(()=>{firstFrame();yt(()=>YT.game.gameReady())}); // 2) gameReady only after (guaranteed order)
 requestAnimationFrame(frame);
 })();
